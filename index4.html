@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Tribute | Jamila Muhammad (AMIE)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0c2b;
+            --secondary: #1a1c3b;
+            --accent: #ffd700;
+            --teal: #00c9b7;
+            --purple: #b84dff;
+            --pink: #ff6b9d;
+            --cyan: #00f7ff;
+            --magenta: #ff00d4;
+            --cosmic-blue: #3a0ca3;
+            --cosmic-purple: #7209b7;
+            --cosmic-pink: #f72585;
+            --cosmic-teal: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at center, var(--primary) 0%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+        
+        .support-section {
+            position: relative;
+            padding: 100px 20px;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(58, 12, 163, 0.2), rgba(10, 12, 43, 0.8));
+        }
+        
+        .support-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 60px;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            border-radius: 2px;
+        }
+        
+        .support-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 201, 183, 0.3);
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 201, 183, 0.1), rgba(184, 77, 255, 0.1));
+            border: 1px solid rgba(0, 201, 183, 0.3);
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(10, 12, 43, 0.7), rgba(58, 12, 163, 0.5));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #3a0ca3, #7209b7, #f72585);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+        
+        .play-icon {
+            font-size: 6rem;
+            color: white;
+            opacity: 0.7;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+        
+        .video-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .video-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 3px solid var(--teal);
+            background: rgba(0, 201, 183, 0.1);
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-weight: 600;
+            color: var(--teal);
+            margin-top: 10px;
+        }
+        
+        .gallery-section {
+            margin-top: 80px;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(184, 77, 255, 0.4);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-caption {
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .impact-statement {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(10, 12, 43, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 201, 183, 0.3);
+            max-width: 1000px;
+            margin: 60px auto 0;
+        }
+        
+        .impact-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--teal);
+        }
+        
+        .impact-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .heart-icon {
+            color: var(--pink);
+            font-size: 3rem;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        
+        @media (max-width: 992px) {
+            .support-content {
+                flex-direction: column;
+            }
+            
+            .video-container {
+                height: 400px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .video-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Support Section -->
+    <section class="support-section" id="support">
+        <div class="support-container">
+            <h2 class="section-title">Her Belief in My Vision</h2>
+            
+            <div class="support-content">
+                <div class="video-container">
+                    <div class="video-overlay">
+                        <h3 class="video-title">Jamila's Podcast on 5ire</h3>
+                        <p class="video-description">
+                            Jamila created this heartfelt video explaining my vision for 5ire - a revolutionary project aimed at transforming education. Her genuine belief in my dream shines through every word.
+                        </p>
+                        
+                        <div class="quote">
+                            "When I first heard about 5ire, I knew it was more than just an idea - it was a movement that could change how we approach education forever. Datti's passion and vision inspired me to create this."
+                            <span class="quote-author">- Jamila Muhammad</span>
+                        </div>
+                        
+                        <button class="play-btn">
+                            <i class="fas fa-play-circle play-icon"></i>
+                        </button>
+                    </div>
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle play-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="video-description">
+                    <h3 class="video-title">Her Unwavering Support</h3>
+                    <p class="video-description">
+                        Jamila didn't just create a video - she poured her heart into understanding and articulating my vision for 5ire. Her podcast showed a depth of understanding that moved me to tears.
+                    </p>
+                    <p class="video-description">
+                        She captured the essence of what 5ire represents - a future where education is accessible, engaging, and transformative for every student, regardless of their background.
+                    </p>
+                    <p class="video-description">
+                        What touched me most was how she emphasized the human element behind the technology. She saw beyond the code and algorithms to the real impact on students' lives.
+                    </p>
+                    
+                    <div class="quote">
+                        "5ire isn't just about technology - it's about unlocking human potential. It's about giving every student the tools to shape their own future."
+                        <span class="quote-author">- Jamila Muhammad</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-section">
+                <h3 class="gallery-title">Moments That Inspired Me</h3>
+                <div class="gallery-grid">
+                    <!-- Gallery items - 20 images -->
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila smiling">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Her infectious smile</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Deep in thought</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila studying">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Studying together</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila laughing">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Joyful moments</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila focused">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Focused on dreams</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila creative">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Creative spirit</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1545912452-8aea7e25a3d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Reflective moments</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila professional">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Professional insight</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila collaboration">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Collaboration</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Thoughtful expression</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila happy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Pure happiness</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0e16019?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila smiling">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Radiant smile</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila creative">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Creative mind</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila focused">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Focused determination</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1514315384763-ba401779410f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila working">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Hard at work</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila portrait">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Beautiful portrait</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila natural">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Natural beauty</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila artistic">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Artistic soul</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila learning">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Love for learning</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila vision">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Visionary spirit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-statement">
+                <div class="heart-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="impact-title">Her Impact on My Journey</h3>
+                <p class="impact-text">
+                    Jamila's belief in 5ire went beyond mere words. She became my first true believer, my sounding board, and my motivation when challenges seemed overwhelming. Her podcast wasn't just content - it was a manifesto of faith in my vision.
+                </p>
+                <p class="impact-text">
+                    In creating that video, she captured the essence of what I wanted to achieve in a way I never could. She saw the heart of 5ire - the potential to transform education and empower millions of students. Her support gave me the courage to keep pushing forward, even when the path seemed uncertain.
+                </p>
+                <p class="impact-text">
+                    This gallery represents just a fraction of the moments that inspired me. Each photo reminds me of her unwavering support, her insightful questions, and her genuine excitement for what we could build together. Her belief in 5ire was the foundation upon which I built my confidence to pursue this dream.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add gallery lightbox functionality
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // In a real implementation, this would open a lightbox with the full image
+                alert('In a complete implementation, this would open a larger view of the image with more details');
+            });
+        });
+        
+        // Add play button functionality
+        const playBtn = document.querySelector('.play-btn');
+        playBtn.addEventListener('click', () => {
+            // In a real implementation, this would play the video
+            alert('Jamila\'s podcast video would play here. Her voice would fill the room as she speaks passionately about your vision for 5ire.');
+        });
+    </script>
+</body>
+</html>

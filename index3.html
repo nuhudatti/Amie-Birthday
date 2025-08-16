@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Tribute | Jamila Muhammad (AMIE)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0c2b;
+            --secondary: #1a1c3b;
+            --accent: #ffd700;
+            --teal: #00c9b7;
+            --purple: #b84dff;
+            --pink: #ff6b9d;
+            --cyan: #00f7ff;
+            --magenta: #ff00d4;
+            --cosmic-blue: #3a0ca3;
+            --cosmic-purple: #7209b7;
+            --cosmic-pink: #f72585;
+            --cosmic-teal: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at center, var(--primary) 0%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+        
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .constellations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        .holographic-card {
+            background: rgba(10, 12, 43, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 201, 183, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .holographic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 201, 183, 0.2) 0%, transparent 70%);
+            transform: rotate(30deg);
+            opacity: 0.3;
+            transition: opacity 0.5s ease;
+        }
+        
+        .holographic-card:hover {
+            box-shadow: 0 0 50px rgba(0, 201, 183, 0.7), 0 0 100px rgba(184, 77, 255, 0.3);
+            transform: translateY(-10px);
+        }
+        
+        .holographic-card:hover::before {
+            opacity: 0.6;
+        }
+        
+        .gold-border {
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .gold-border::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid var(--accent);
+            border-radius: 24px;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .pulse {
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 201, 183, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 201, 183, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 201, 183, 0); }
+        }
+        
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .twinkle {
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.2; }
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 50px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--teal), var(--purple));
+            box-shadow: 0 0 20px rgba(0, 201, 183, 0.5);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 100px;
+            width: 100%;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            left: 55%;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            box-shadow: 0 0 20px var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 5px 25px rgba(0, 201, 183, 0.5);
+            z-index: 100;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px rgba(184, 77, 255, 0.8);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            border-radius: 2px;
+        }
+        
+        .birthday-number {
+            font-size: 15rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--teal), var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(0, 201, 183, 0.5);
+        }
+        
+        .tribute-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .tribute-highlight {
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 201, 183, 0.2) 20%, rgba(0, 201, 183, 0.2) 80%, transparent 100%);
+            padding: 5px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: 600;
+            color: var(--teal);
+        }
+        
+        .quality-card {
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s ease;
+            height: 100%;
+        }
+        
+        .quality-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            background: rgba(10, 12, 43, 0.7);
+        }
+        
+        .quality-card i {
+            transition: all 0.5s ease;
+        }
+        
+        .quality-card:hover i {
+            transform: scale(1.2);
+            text-shadow: 0 0 20px currentColor;
+        }
+        
+        .eternity-portal {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+        }
+        
+        .portal-inner {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(to right, transparent, white);
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+            transform-origin: left;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(184, 77, 255, 0.8);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            color: var(--teal);
+        }
+        
+        .cosmic-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 201, 183, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cosmic-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(184, 77, 255, 0.6);
+        }
+        
+        .cosmic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .cosmic-btn:hover::before {
+            left: 100%;
+        }
+        
+        .floating-delay-1 {
+            animation-delay: 1s;
+        }
+        
+        .floating-delay-2 {
+            animation-delay: 2s;
+        }
+        
+        .floating-delay-3 {
+            animation-delay: 3s;
+        }
+        
+        .galaxy-text {
+            background: linear-gradient(45deg, var(--teal), var(--purple), var(--pink), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .cosmic-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--teal), var(--purple), transparent);
+            margin: 60px auto;
+            width: 80%;
+            border-radius: 10px;
+        }
+        
+        .portal-infinity {
+            font-size: 8rem;
+            animation: pulse 3s infinite;
+            color: rgba(255, 255, 255, 0.8);
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .birthday-number {
+                font-size: 8rem;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                left: 80px !important;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+                transform: translateX(0);
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content {
+                left: 80px !important;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div id="cosmic-bg" class="cosmic-bg"></div>
+    
+    <!-- Constellations -->
+    <canvas id="constellations" class="constellations"></canvas>
+    
+    <!-- Floating Action Button -->
+    <div class="floating-btn pulse">
+        <i class="fas fa-gift"></i>
+    </div>
+    
+    <!-- Shooting Stars -->
+    <div class="shooting-star" id="shooting-star-1"></div>
+    <div class="shooting-star" id="shooting-star-2"></div>
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20 pb-32 px-4">
+        <div class="container mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="text-center lg:text-left hero-content">
+                    <div class="mb-8">
+                        <div class="inline-block bg-gradient-to-r from-teal-600 to-purple-500 p-1 rounded-full">
+                            <div class="bg-gray-900 px-8 py-2 rounded-full">
+                                <p class="text-xl md:text-2xl font-bold">Cosmic Tribute</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="galaxy-text">Jamila Muhammad</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        (AMIE) - The Eternal Friend
+                    </h2>
+                    
+                    <div class="flex items-center justify-center lg:justify-start mb-10">
+                        <div class="birthday-number mr-4">19</div>
+                        <div class="text-left">
+                            <div class="text-2xl font-bold text-teal-400">Cosmic Revolutions</div>
+                            <div class="text-xl">Around the Sun</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-12">
+                        <div class="inline-block bg-gradient-to-r from-teal-600 to-purple-500 p-1 rounded-full">
+                            <div class="bg-gray-900 px-8 py-4 rounded-full">
+                                <p class="text-xl md:text-2xl font-bold">August 14, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-xl mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Today we celebrate the birth of a soul who changed my university journey - the first friend I made at IBBUL.
+                    </p>
+                    
+                    <a href="#timeline" class="cosmic-btn">Explore Our Journey</a>
+                </div>
+                
+                <div class="flex justify-center">
+                    <div class="holographic-card gold-border w-full max-w-xl h-96 flex items-center justify-center">
+                        <div class="text-center relative z-10">
+                            <div class="floating inline-block mb-8">
+                                <div class="bg-gray-900 rounded-full p-2 inline-block">
+                                    <div class="w-48 h-48 rounded-full border-4 border-teal-500 overflow-hidden">
+                                        <div class="bg-gradient-to-br from-purple-900 to-teal-800 w-full h-full flex items-center justify-center">
+                                            <i class="fas fa-heart text-6xl text-pink-500 pulse"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating">
+                                <div class="bg-white p-4 rounded-xl inline-block">
+                                    <div class="bg-gradient-to-br from-teal-600 to-purple-500 w-32 h-32 flex items-center justify-center">
+                                        <i class="fas fa-university text-5xl text-white"></i>
+                                    </div>
+                                    <p class="mt-3 text-gray-900 font-bold">IBBUL Memories</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-20 px-4 relative" id="intro">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto">
+                <div class="holographic-card p-10">
+                    <h2 class="text-4xl font-bold text-center mb-10 text-teal-400">The First Friend at IBBUL</h2>
+                    
+                    <div class="tribute-text">
+                        <p class="mb-6">
+                            In the vast universe of IBBUL, among thousands of stars, one shone differently - <span class="tribute-highlight">Jamila Muhammad (AMIE)</span>. 
+                            The moment we met, I knew I had found a friend whose light would guide me through the university journey.
+                        </p>
+                        
+                        <p class="mb-6">
+                            You were <span class="tribute-highlight">the first friendly face</span> in a new world, the anchor in unfamiliar waters, 
+                            and the laughter that turned stressful moments into cherished memories.
+                        </p>
+                        
+                        <p class="mb-6">
+                            On this cosmic journey around the sun, we celebrate not just your birth, but the day the universe gave us 
+                            <span class="tribute-highlight">a gift that keeps on giving</span> - your friendship, your wisdom, your unwavering support.
+                        </p>
+                        
+                        <p>
+                            This tribute is a small echo of the impact you've had on my life - a digital monument to a friendship that will 
+                            <span class="tribute-highlight">truly last until eternity</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-20 px-4 relative" id="timeline">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 section-title">Our Cosmic Journey</h2>
+            
+            <div class="timeline">
+                <!-- Year 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content holographic-card">
+                        <div class="text-teal-400 text-3xl mb-3 floating">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">First Meeting at IBBUL</h3>
+                        <p class="text-lg mb-4">
+                            The universe aligned when we first met on campus. Amidst the chaos of freshman orientation, your smile was a beacon of familiarity in an unfamiliar world.
+                        </p>
+                        <div class="text-sm text-purple-300">
+                            <i class="fas fa-calendar mr-2"></i> 2021 - The Beginning
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Year 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content holographic-card">
+                        <div class="text-teal-400 text-3xl mb-3 floating">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Study Partners & Confidants</h3>
+                        <p class="text-lg mb-4">
+                            From library sessions to late-night study groups, we transformed academic challenges into victories. Your wisdom and perspective turned complex subjects into understandable concepts.
+                        </p>
+                        <div class="text-sm text-purple-300">
+                            <i class="fas fa-calendar mr-2"></i> 2022 - Building Foundations
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Year 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content holographic-card">
+                        <div class="text-teal-400 text-3xl mb-3 floating">
+                            <i class="fas fa-laugh"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Laughter Through Challenges</h3>
+                        <p class="text-lg mb-4">
+                            When university life presented its toughest challenges, your sense of humor turned stress into laughter. Our inside jokes became the secret language that got us through difficult times.
+                        </p>
+                        <div class="text-sm text-purple-300">
+                            <i class="fas fa-calendar mr-2"></i> 2023 - Strengthening Bonds
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Year 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content holographic-card">
+                        <div class="text-teal-400 text-3xl mb-3 floating">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3">Beyond Graduation</h3>
+                        <p class="text-lg mb-4">
+                            As we approach graduation, our friendship has proven to be more than a university connection. You've become a lifelong friend - a constant in a changing world.
+                        </p>
+                        <div class="text-sm text-purple-300">
+                            <i class="fas fa-calendar mr-2"></i> 2024 - Eternal Friendship
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qualities -->
+    <section class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-20 section-title">The Essence of AMIE</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div class="quality-card holographic-card">
+                    <div class="text-6xl text-teal-400 mb-6">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Compassion</h3>
+                    <p>Your empathy creates a safe space for everyone around you, making people feel seen and understood.</p>
+                </div>
+                
+                <div class="quality-card holographic-card">
+                    <div class="text-6xl text-purple-400 mb-6">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Wisdom</h3>
+                    <p>Beyond your years, your insights have guided many through difficult decisions and challenges.</p>
+                </div>
+                
+                <div class="quality-card holographic-card">
+                    <div class="text-6xl text-pink-500 mb-6">
+                        <i class="fas fa-laugh-beam"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Joy</h3>
+                    <p>Your laughter is infectious, turning ordinary moments into cherished memories.</p>
+                </div>
+                
+                <div class="quality-card holographic-card">
+                    <div class="text-6xl text-yellow-400 mb-6">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Resilience</h3>
+                    <p>Through all challenges, you've shown incredible strength and determination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eternity Portal -->
+    <section class="py-20 px-4 relative">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-20 section-title">Eternal Friendship Portal</h2>
+                
+                <div class="eternity-portal mb-12">
+                    <div class="portal-inner">
+                        <div class="text-center text-white p-8">
+                            <div class="portal-infinity mb-4">
+                                <i class="fas fa-infinity"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">Friendship Beyond Time</h3>
+                            <p class="mt-4">This portal symbolizes our eternal connection</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="holographic-card p-10">
+                    <p class="text-2xl mb-8">
+                        "Some friendships are written in the stars - destined to shine across time and space. Ours is such a friendship."
+                    </p>
+                    
+                    <div class="bg-gradient-to-r from-teal-600 to-purple-500 p-1 rounded-full inline-block">
+                        <div class="bg-gray-900 px-8 py-4 rounded-full">
+                            <p class="text-xl font-bold">A Bond That Echoes Till Eternity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Tribute -->
+    <section class="py-20 px-4 relative bg-gradient-to-br from-purple-900 to-teal-800">
+        <div class="container mx-auto">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-10 section-title">Happy Cosmic Birthday, AMIE!</h2>
+                
+                <div class="holographic-card p-12 mb-12">
+                    <div class="text-6xl text-yellow-400 mb-6">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-teal-400">To My First University Friend</h3>
+                    
+                    <div class="tribute-text">
+                        <p class="mb-6">
+                            On this special day, I want you to know that your presence in my life has been nothing short of celestial. You were the first friendly face in a new world, and that moment changed everything.
+                        </p>
+                        
+                        <p class="mb-6">
+                            Your kindness has been a guiding star, your wisdom a cosmic compass, and your friendship a treasure beyond measure. As you celebrate your 24th revolution around the sun, know that you've created ripples in the universe that will last for eternity.
+                        </p>
+                        
+                        <p>
+                            May this year bring you joy as infinite as the cosmos, success as brilliant as the stars, and happiness as profound as the universe itself.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <div class="inline-block px-8 py-4 bg-gradient-to-r from-teal-500 to-purple-500 rounded-full font-bold text-xl">
+                            Forever Grateful, Datti
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="holographic-card p-6 text-center floating">
+                        <div class="text-4xl text-teal-400 mb-3">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="font-bold">Friendship</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-1">
+                        <div class="text-4xl text-purple-400 mb-3">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <p class="font-bold">Knowledge</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-2">
+                        <div class="text-4xl text-pink-500 mb-3">
+                            <i class="fas fa-laugh"></i>
+                        </div>
+                        <p class="font-bold">Joy</p>
+                    </div>
+                    <div class="holographic-card p-6 text-center floating floating-delay-3">
+                        <div class="text-4xl text-yellow-400 mb-3">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <p class="font-bold">Eternity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-4 relative border-t border-teal-900">
+        <div class="container mx-auto text-center">
+            <div class="text-4xl text-teal-400 mb-6">
+                <i class="fas fa-meteor"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Jamila Muhammad (AMIE)</h3>
+            <p class="text-lg max-w-2xl mx-auto mb-8">
+                The First Friend at IBBUL • A Cosmic Connection • Eternal Friendship
+            </p>
+            
+            <div class="text-teal-400">
+                <p>This cosmic tribute will remain forever in the digital universe</p>
+                <p class="mt-2">© 2025 - Crafted with admiration by Datti</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Three.js cosmic background
+        function initCosmicBackground() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('cosmic-bg').appendChild(renderer.domElement);
+            
+            // Create stars
+            const starsGeometry = new THREE.BufferGeometry();
+            const starsMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 1.2,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const starsVertices = [];
+            for (let i = 0; i < 15000; i++) {
+                const x = (Math.random() - 0.5) * 2500;
+                const y = (Math.random() - 0.5) * 2500;
+                const z = (Math.random() - 0.5) * 2500;
+                starsVertices.push(x, y, z);
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+            const stars = new THREE.Points(starsGeometry, starsMaterial);
+            scene.add(stars);
+            
+            // Create teal nebula
+            const nebulaGeometry = new THREE.SphereGeometry(180, 64, 64);
+            const nebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00c9b7,
+                transparent: true,
+                opacity: 0.08,
+                wireframe: true
+            });
+            const nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+            scene.add(nebula);
+            
+            // Create purple nebula
+            const purpleNebulaGeometry = new THREE.SphereGeometry(120, 64, 64);
+            const purpleNebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xb84dff,
+                transparent: true,
+                opacity: 0.06,
+                wireframe: true
+            });
+            const purpleNebula = new THREE.Mesh(purpleNebulaGeometry, purpleNebulaMaterial);
+            purpleNebula.position.x = 200;
+            purpleNebula.position.y = 100;
+            scene.add(purpleNebula);
+            
+            // Create pink nebula
+            const pinkNebulaGeometry = new THREE.SphereGeometry(100, 64, 64);
+            const pinkNebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xff6b9d,
+                transparent: true,
+                opacity: 0.05,
+                wireframe: true
+            });
+            const pinkNebula = new THREE.Mesh(pinkNebulaGeometry, pinkNebulaMaterial);
+            pinkNebula.position.x = -150;
+            pinkNebula.position.y = -80;
+            scene.add(pinkNebula);
+            
+            // Position camera
+            camera.position.z = 500;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                stars.rotation.x += 0.0001;
+                stars.rotation.y += 0.0002;
+                
+                nebula.rotation.x += 0.0003;
+                nebula.rotation.y += 0.0001;
+                
+                purpleNebula.rotation.x += 0.0002;
+                purpleNebula.rotation.y += 0.0004;
+                
+                pinkNebula.rotation.x += 0.0004;
+                pinkNebula.rotation.y += 0.0003;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize constellations
+        function initConstellations() {
+            const canvas = document.getElementById('constellations');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const stars = [];
+            const connections = [];
+            
+            // Create stars
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+            
+            // Create connections
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].x - stars[j].x;
+                    const dy = stars[i].y - stars[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        connections.push({
+                            star1: stars[i],
+                            star2: stars[j],
+                            distance: distance
+                        });
+                    }
+                }
+            }
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw connections
+                ctx.strokeStyle = 'rgba(0, 201, 183, 0.1)';
+                ctx.lineWidth = 0.5;
+                
+                for (const connection of connections) {
+                    ctx.beginPath();
+                    ctx.moveTo(connection.star1.x, connection.star1.y);
+                    ctx.lineTo(connection.star2.x, connection.star2.y);
+                    ctx.stroke();
+                }
+                
+                // Draw stars
+                for (const star of stars) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                requestAnimationFrame(draw);
+            }
+            
+            draw();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // Initialize GSAP animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate sections on scroll
+            gsap.utils.toArray('.holographic-card').forEach(card => {
+                gsap.from(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 90%'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+            
+            // Animate timeline items
+            gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 90%'
+                    },
+                    opacity: 0,
+                    y: 80,
+                    duration: 1,
+                    delay: i * 0.2
+                });
+            });
+            
+            // Floating animation for elements
+            gsap.utils.toArray('.floating').forEach((el, i) => {
+                gsap.to(el, {
+                    y: 20,
+                    duration: 3 + i * 0.3,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut"
+                });
+            });
+            
+            // Animate hero elements
+            gsap.from('.hero-title', {
+                duration: 1.5,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.hero-subtitle', {
+                duration: 1.5,
+                y: 40,
+                opacity: 0,
+                delay: 0.3,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.birthday-number', {
+                duration: 1.5,
+                scale: 0.5,
+                opacity: 0,
+                delay: 0.6,
+                ease: "elastic.out(1, 0.5)"
+            });
+        }
+        
+        // Shooting star animation
+        function animateShootingStars() {
+            function createShootingStar(id) {
+                const star = document.getElementById(id);
+                const duration = 2 + Math.random() * 2;
+                const delay = Math.random() * 15;
+                
+                star.style.display = 'block';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 30}%`;
+                star.style.transform = `rotate(${Math.random() * 360}deg)`;
+                star.style.width = `${100 + Math.random() * 300}px`;
+                
+                gsap.to(star, {
+                    opacity: 1,
+                    duration: 0.2,
+                    onComplete: () => {
+                        gsap.to(star, {
+                            opacity: 0,
+                            duration: 0.5,
+                            delay: duration - 0.5,
+                            onComplete: () => {
+                                star.style.display = 'none';
+                                setTimeout(() => createShootingStar(id), 1000);
+                            }
+                        });
+                    }
+                });
+            }
+            
+            createShootingStar('shooting-star-1');
+            createShootingStar('shooting-star-2');
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            initCosmicBackground();
+            initConstellations();
+            initAnimations();
+            animateShootingStars();
+            
+            // Confetti effect on button click
+            document.querySelector('.floating-btn').addEventListener('click', () => {
+                const colors = ['#00c9b7', '#b84dff', '#ffd700', '#ff6b9d', '#ffffff'];
+                
+                for (let i = 0; i < 200; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '12px';
+                    confetti.style.height = '12px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.top = '0';
+                    confetti.style.zIndex = '9999';
+                    confetti.style.opacity = '0';
+                    confetti.style.boxShadow = '0 0 10px currentColor';
+                    document.body.appendChild(confetti);
+                    
+                    // Animate confetti
+                    gsap.to(confetti, {
+                        y: window.innerHeight,
+                        x: Math.random() * 500 - 250,
+                        rotation: Math.random() * 360,
+                        duration: 3 + Math.random() * 3,
+                        opacity: 1,
+                        ease: "power1.out",
+                        onComplete: () => {
+                            confetti.remove();
+                        }
+                    });
+                }
+                
+                // Play sound effect
+                const audio = new Audio("data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAAAAA=");
+                audio.play();
+            });
+        });
+    </script>
+</body>
+</html>

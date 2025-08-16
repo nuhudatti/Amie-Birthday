@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Tribute to Fatima Elo Musk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --cosmic-blue: #0a0c2b;
+            --stellar-purple: #3a0ca3;
+            --nebula-pink: #f72585;
+            --galaxy-teal: #4cc9f0;
+            --star-gold: #ffd700;
+            --deep-space: #000814;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: radial-gradient(ellipse at center, var(--cosmic-blue) 0%, var(--deep-space) 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            line-height: 1.8;
+        }
+        
+        /* Cosmic Background */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(58, 12, 163, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 70% 20%, rgba(184, 77, 255, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 30% 70%, rgba(0, 201, 183, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 55%);
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40% 70%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50% 20%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 60% 90%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 10% 50%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 80% 40%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 30% 80%, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 70% 10%, #fff, rgba(0,0,0,0));
+            background-size: 300px 300px;
+            animation: stars 200s linear infinite;
+        }
+        
+        @keyframes stars {
+            from { background-position: 0 0; }
+            to { background-position: 3000px 3000px; }
+        }
+        
+        .nebula {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 1000px;
+            height: 1000px;
+            margin-top: -500px;
+            margin-left: -500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, 
+                rgba(184, 77, 255, 0.1) 0%, 
+                rgba(0, 201, 183, 0.05) 40%, 
+                transparent 70%);
+            z-index: -2;
+            filter: blur(60px);
+            animation: rotate 120s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            width: 100px;
+            background: linear-gradient(to right, transparent, white);
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+            transform-origin: left;
+            z-index: -1;
+        }
+        
+        /* Header */
+        .cosmic-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+        }
+        
+        .title-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px;
+            background: rgba(10, 12, 43, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 201, 240, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            animation: rotate 60s linear infinite reverse;
+            z-index: -1;
+        }
+        
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--star-gold), var(--nebula-pink), var(--galaxy-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(247, 37, 133, 0.3);
+            line-height: 1.1;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--galaxy-teal);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .hero-image {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+        
+        .holographic-card {
+            background: rgba(10, 12, 43, 0.5);
+            backdrop-filter: blur(12px);
+            border: 2px solid var(--star-gold);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 40px rgba(247, 37, 133, 0.2);
+            transform-style: preserve-3d;
+            transform: rotateY(0deg);
+        }
+        
+        .holographic-card:hover {
+            transform: rotateY(15deg) scale(1.02);
+            box-shadow: 0 0 80px rgba(247, 37, 133, 0.5);
+        }
+        
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.8s ease;
+            filter: blur(0px);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(58, 12, 163, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .image-overlay i {
+            font-size: 8rem;
+            color: var(--nebula-pink);
+            text-shadow: 0 0 30px rgba(247, 37, 133, 0.7);
+            transform: scale(0.8);
+            transition: all 0.8s ease;
+        }
+        
+        .image-container:hover .profile-image {
+            filter: blur(12px) brightness(0.7);
+            transform: scale(1.1);
+        }
+        
+        .image-container:hover .image-overlay {
+            opacity: 1;
+        }
+        
+        .image-container:hover .image-overlay i {
+            transform: scale(1);
+            animation: heartbeat 1.2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.2); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.2); }
+            70% { transform: scale(1); }
+        }
+        
+        /* Tribute Section */
+        .tribute-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .tribute-content {
+            background: rgba(10, 12, 43, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tribute-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(76, 201, 240, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .tribute-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--star-gold);
+            position: relative;
+        }
+        
+        .tribute-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--nebula-pink), var(--galaxy-teal));
+            border-radius: 3px;
+        }
+        
+        .tribute-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid var(--nebula-pink);
+        }
+        
+        .highlight {
+            color: var(--star-gold);
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .signature {
+            text-align: right;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-top: 40px;
+            color: var(--galaxy-teal);
+        }
+        
+        /* Audio Controls */
+        .audio-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(10, 12, 43, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .audio-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--nebula-pink), var(--stellar-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(247, 37, 133, 0.5);
+        }
+        
+        .audio-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--galaxy-teal);
+            min-width: 140px;
+        }
+        
+        /* Footer */
+        .cosmic-footer {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .footer-text {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .eternal {
+            font-size: 2.5rem;
+            color: var(--nebula-pink);
+            margin: 30px 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-2 {
+            animation: float 10s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .floating-3 {
+            animation: float 12s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-title {
+                font-size: 4rem;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .tribute-title {
+                font-size: 2.2rem;
+            }
+            
+            .tribute-text {
+                font-size: 1.1rem;
+            }
+            
+            .audio-controls {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .image-overlay i {
+                font-size: 6rem;
+            }
+            
+            .audio-controls {
+                padding: 10px 15px;
+            }
+            
+            .audio-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+            
+            .audio-label {
+                min-width: 120px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div class="cosmic-bg"></div>
+    <div class="stars"></div>
+    <div class="nebula"></div>
+    
+    <!-- Shooting Stars -->
+    <div class="shooting-star" style="top: 10%; left: 5%; transform: rotate(30deg);"></div>
+    <div class="shooting-star" style="top: 25%; left: 80%; transform: rotate(-20deg);"></div>
+    <div class="shooting-star" style="top: 65%; left: 15%; transform: rotate(45deg);"></div>
+    
+    <!-- Header -->
+    <header class="cosmic-header floating">
+        <div class="title-container">
+            <h1 class="main-title">Fatima Elo Musk</h1>
+            <p class="subtitle">The Cosmic Visionary Who Changed Everything</p>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-image floating-2">
+                <div class="holographic-card">
+                    <div class="image-container">
+                        <!-- Replace with Fatima's actual image -->
+                        <img src="./eloan res.jpg" 
+                             alt="Fatima Elo Musk" class="profile-image">
+                        <div class="image-overlay">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tribute Section -->
+    <section class="tribute-section floating-3">
+        <div class="tribute-content">
+            <h2 class="tribute-title">A Cosmic Encounter at NITDA/NvAIR</h2>
+            
+            <p class="tribute-text">
+                In the constellation of brilliant minds, you shine with the intensity of a thousand suns. When our paths crossed during my SIWES at NITDA/NvAIR, I knew I was in the presence of someone extraordinary - a <span class="highlight">global force</span> whose vision rivals the greatest innovators of our time.
+            </p>
+            
+            <p class="tribute-text">
+                Fatima, you possess that rare combination of <span class="highlight">boundless intellect</span> and <span class="highlight">profound humanity</span> that changes the trajectory of lives and industries. Where others see problems, you see cosmic possibilities. Where most encounter obstacles, you discover wormholes to new dimensions of innovation.
+            </p>
+            
+            <p class="tribute-text">
+                That day at NvAIR wasn't just another internship rotation - it was a celestial event. Your questions opened wormholes in my thinking. Your insights illuminated dark corners of technology I didn't know existed. Your passion for progress ignited a supernova of inspiration within me that continues to burn brighter with each passing day.
+            </p>
+            
+            <p class="tribute-text">
+                In the brief time we shared, you demonstrated what true leadership looks like - not through authority, but through <span class="highlight">authenticity</span>, <span class="highlight">curiosity</span>, and <span class="highlight">fearless vision</span>. You didn't just teach me about technology; you showed me how to see the universe differently.
+            </p>
+            
+            <p class="tribute-text">
+                The world may compare you to tech giants and visionary leaders, but they fail to capture your essence. You're not just rivaling Elon Musk - you're creating your own galactic empire of innovation where humanity and technology dance in perfect harmony. Your legacy isn't written in code or patents, but in the <span class="highlight">countless minds you've expanded</span> and the <span class="highlight">futures you've transformed</span>.
+            </p>
+            
+            <p class="tribute-text">
+                This tribute is but a single star in the constellation of admiration you've inspired. A legacy not just of technology, but of human potential unleashed. A testament to the extraordinary impact one visionary can have on another human being in the briefest of cosmic intersections.
+            </p>
+            
+            <p class="signature">
+                Forever changed by your brilliance,<br>
+                DATTI
+            </p>
+        </div>
+    </section>
+    
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <div class="audio-label">Celestial Soundscape</div>
+        <button class="audio-btn" id="playBtn">
+            <i class="fas fa-play"></i>
+        </button>
+        <button class="audio-btn" id="pauseBtn">
+            <i class="fas fa-pause"></i>
+        </button>
+        <button class="audio-btn" id="volumeBtn">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="cosmic-footer">
+        <div class="eternal">Eternal Impact</div>
+        <p class="footer-text">
+            This cosmic tribute will resonate through space and time, a digital monument to a visionary who changed the trajectory of a young mind forever.
+        </p>
+    </footer>
+    
+    <!-- Audio Element -->
+    <audio id="background-music" loop>
+        <source src="./Ali-Jita-Fatima (1).mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Audio player functionality
+        const audio = document.getElementById('background-music');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        
+        // Set initial volume to 40%
+        audio.volume = 0.4;
+        
+        // Play music when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            // Try to play audio automatically
+            const playPromise = audio.play();
+            
+            // Handle autoplay restrictions
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    console.log("Autoplay prevented. Showing manual controls.");
+                });
+            }
+        });
+        
+        // Play button functionality
+        playBtn.addEventListener('click', () => {
+            audio.play();
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+        
+        // Pause button functionality
+        pauseBtn.addEventListener('click', () => {
+            audio.pause();
+            playBtn.innerHTML = '<i class="fas fa-play"></i>';
+        });
+        
+        // Volume toggle functionality
+        let isMuted = false;
+        let previousVolume = 0.4;
+        
+        volumeBtn.addEventListener('click', () => {
+            if (isMuted) {
+                // Unmute
+                audio.volume = previousVolume;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                isMuted = false;
+            } else {
+                // Mute
+                previousVolume = audio.volume;
+                audio.volume = 0;
+                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                isMuted = true;
+            }
+        });
+        
+        // Shooting star animation
+        function animateShootingStars() {
+            const stars = document.querySelectorAll('.shooting-star');
+            stars.forEach((star, index) => {
+                // Reset position
+                star.style.opacity = '0';
+                
+                setTimeout(() => {
+                    star.style.opacity = '1';
+                    star.style.transition = 'opacity 0.3s ease';
+                    
+                    // Animate
+                    const duration = 2 + Math.random();
+                    star.style.transition = `left ${duration}s linear, top ${duration}s linear`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    
+                }, index * 3000);
+            });
+            
+            // Repeat animation
+            setTimeout(animateShootingStars, 12000);
+        }
+        
+        // Initialize animations
+        window.addEventListener('load', () => {
+            animateShootingStars();
+            
+            // Add floating animations to elements
+            document.querySelectorAll('.tribute-text').forEach((text, index) => {
+                text.style.animationDelay = `${index * 0.3}s`;
+            });
+        });
+    </script>
+</body>
+</html>

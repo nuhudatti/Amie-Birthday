@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Tribute | Jamila Muhammad (AMIE)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0c2b;
+            --secondary: #1a1c3b;
+            --accent: #ffd700;
+            --teal: #00c9b7;
+            --purple: #b84dff;
+            --pink: #ff6b9d;
+            --cyan: #00f7ff;
+            --magenta: #ff00d4;
+            --cosmic-blue: #3a0ca3;
+            --cosmic-purple: #7209b7;
+            --cosmic-pink: #f72585;
+            --cosmic-teal: #4cc9f0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at center, var(--primary) 0%, #000000 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .constellations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        
+        .shooting-star {
+            position: fixed;
+            height: 2px;
+            background: linear-gradient(to right, transparent, white);
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+            transform-origin: left;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        .cosmic-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px;
+            background: rgba(10, 12, 43, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 201, 183, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 80px;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-text {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(184, 77, 255, 0.8);
+        }
+        
+        .galaxy-text {
+            background: linear-gradient(45deg, var(--teal), var(--purple), var(--pink), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            color: var(--teal);
+        }
+        
+        .birthday-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .birthday-number {
+            font-size: 15rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, var(--teal), var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(0, 201, 183, 0.5);
+            margin-right: 20px;
+        }
+        
+        .birthday-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .date-badge {
+            display: inline-block;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            padding: 2px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .date-badge-inner {
+            background: var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .holographic-card {
+            background: rgba(10, 12, 43, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 201, 183, 0.3);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+        }
+        
+        .holographic-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 201, 183, 0.2) 0%, transparent 70%);
+            transform: rotate(30deg);
+            opacity: 0.3;
+            transition: opacity 0.5s ease;
+        }
+        
+        .holographic-card:hover {
+            box-shadow: 0 0 50px rgba(0, 201, 183, 0.7), 0 0 100px rgba(184, 77, 255, 0.3);
+            transform: translateY(-10px);
+        }
+        
+        .holographic-card:hover::before {
+            opacity: 0.6;
+        }
+        
+        .gold-border {
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+        }
+        
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .floating {
+            animation: floating 8s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating-delay-1 {
+            animation-delay: 1s;
+        }
+        
+        .floating-delay-2 {
+            animation-delay: 2s;
+        }
+        
+        .floating-delay-3 {
+            animation-delay: 3s;
+        }
+        
+        /* Section Common Styles */
+        .section {
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 60px;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            border-radius: 2px;
+        }
+        
+        .section-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Support Section */
+        .support-section {
+            background: radial-gradient(circle at center, rgba(58, 12, 163, 0.2), rgba(10, 12, 43, 0.8));
+        }
+        
+        .support-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 50px rgba(0, 201, 183, 0.3);
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 201, 183, 0.1), rgba(184, 77, 255, 0.1));
+            border: 1px solid rgba(0, 201, 183, 0.3);
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(10, 12, 43, 0.7), rgba(58, 12, 163, 0.5));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .video-container:hover .video-overlay {
+            opacity: 1;
+        }
+        
+        .video-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .video-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 3px solid var(--teal);
+            background: rgba(0, 201, 183, 0.1);
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .quote-author {
+            display: block;
+            text-align: right;
+            font-weight: 600;
+            color: var(--teal);
+            margin-top: 10px;
+        }
+        
+        .play-btn {
+            background: linear-gradient(135deg, var(--teal), var(--purple));
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 201, 183, 0.5);
+        }
+        
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(184, 77, 255, 0.8);
+        }
+        
+        .play-icon {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .video-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        /* Gallery Section */
+        .gallery-section {
+            margin-top: 80px;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(to right, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(184, 77, 255, 0.4);
+            z-index: 10;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-caption {
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .impact-statement {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(10, 12, 43, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 201, 183, 0.3);
+            max-width: 1000px;
+            margin: 60px auto 0;
+        }
+        
+        .impact-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--teal);
+        }
+        
+        .impact-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .heart-icon {
+            color: var(--pink);
+            font-size: 3rem;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 80px 20px 40px;
+            background: linear-gradient(to bottom, rgba(10, 12, 43, 0.8), rgba(0, 0, 0, 0.9));
+            border-top: 1px solid rgba(0, 201, 183, 0.2);
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, var(--teal), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .footer-text {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 40px;
+            color: var(--teal);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .birthday-number {
+                font-size: 12rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-description {
+                margin: 0 auto 40px;
+            }
+            
+            .birthday-container {
+                justify-content: center;
+            }
+            
+            .support-content {
+                flex-direction: column;
+            }
+            
+            .video-container {
+                height: 400px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .video-title, .gallery-title {
+                font-size: 2rem;
+            }
+            
+            .birthday-number {
+                font-size: 8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .birthday-number {
+                font-size: 6rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div id="cosmic-bg" class="cosmic-bg"></div>
+    
+    <!-- Constellations -->
+    <canvas id="constellations" class="constellations"></canvas>
+    
+    <!-- Shooting Stars -->
+    <div class="shooting-star" id="shooting-star-1"></div>
+    <div class="shooting-star" id="shooting-star-2"></div>
+    
+    <!-- Navigation -->
+    <nav class="cosmic-nav">
+        <div class="nav-container">
+            <div class="nav-logo">Cosmic Tribute</div>
+            <div class="nav-links">
+                <a href="#hero">Home</a>
+                <a href="#support">5ire Video</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#footer">Tribute</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="galaxy-text">Jamila Muhammad</span>
+                </h1>
+                <h2 class="hero-subtitle">
+                    (AMIE) - The Eternal Friend
+                </h2>
+                
+                <div class="birthday-container">
+                    <div class="birthday-number">24</div>
+                    <div class="birthday-text">
+                        <div>Cosmic Revolutions</div>
+                        <div>Around the Sun</div>
+                    </div>
+                </div>
+                
+                <div class="date-badge">
+                    <div class="date-badge-inner">August 14, 2025</div>
+                </div>
+                
+                <p class="hero-description">
+                    Today we celebrate the birth of a soul who changed my university journey - the first friend I made at IBBUL. 
+                    Your kindness, wisdom, and unwavering support have been the guiding stars in my life.
+                </p>
+                
+                <a href="#support" class="date-badge">
+                    <div class="date-badge-inner">
+                        <i class="fas fa-play-circle"></i> Watch Her 5ire Video
+                    </div>
+                </a>
+            </div>
+            
+            <div class="hero-image">
+                <div class="holographic-card gold-border floating">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Jamila Muhammad" class="profile-image">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Support Section -->
+    <section class="section support-section" id="support">
+        <div class="section-content">
+            <h2 class="section-title">Her Belief in My Vision</h2>
+            
+            <div class="support-content">
+                <div class="video-container">
+                    <video class="video-player" poster="https://images.unsplash.com/photo-1559705421-4ae9bf6fabb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <source src="#" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="video-overlay">
+                        <h3 class="video-title">Jamila's Podcast on 5ire</h3>
+                        <p class="video-description">
+                            Jamila created this heartfelt video explaining my vision for 5ire - a revolutionary project aimed at transforming education.
+                        </p>
+                        
+                        <div class="play-btn">
+                            <i class="fas fa-play play-icon"></i>
+                        </div>
+                        
+                        <div class="quote">
+                            "When I first heard about 5ire, I knew it was more than just an idea - it was a movement."
+                            <span class="quote-author">- Jamila Muhammad</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-info">
+                    <h3 class="video-title">Her Unwavering Support</h3>
+                    <p class="video-description">
+                        Jamila didn't just create a video - she poured her heart into understanding and articulating my vision for 5ire. 
+                        Her podcast showed a depth of understanding that moved me to tears.
+                    </p>
+                    <p class="video-description">
+                        She captured the essence of what 5ire represents - a future where education is accessible, engaging, and transformative for every student, regardless of their background.
+                    </p>
+                    <p class="video-description">
+                        What touched me most was how she emphasized the human element behind the technology. She saw beyond the code and algorithms to the real impact on students' lives.
+                    </p>
+                    
+                    <div class="quote">
+                        "5ire isn't just about technology - it's about unlocking human potential. It's about giving every student the tools to shape their own future."
+                        <span class="quote-author">- Jamila Muhammad</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-section" id="gallery">
+                <h3 class="gallery-title">Moments That Inspired Me</h3>
+                <div class="gallery-grid">
+                    <!-- Gallery items - 20 images -->
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila smiling">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Her infectious smile</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Deep in thought</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila studying">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Studying together</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila laughing">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Joyful moments</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila focused">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Focused on dreams</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila creative">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Creative spirit</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1545912452-8aea7e25a3d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Reflective moments</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila professional">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Professional insight</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila collaboration">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Collaboration</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila thoughtful">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Thoughtful expression</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila happy">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Pure happiness</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0e16019?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila smiling">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Radiant smile</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila creative">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Creative mind</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila focused">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Focused determination</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1514315384763-ba401779410f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila working">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Hard at work</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila portrait">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Beautiful portrait</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1548142813-c348350df52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila natural">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Natural beauty</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila artistic">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Artistic soul</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516726817505-f5ed825624d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila learning">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Love for learning</div>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Jamila vision">
+                        <div class="gallery-overlay">
+                            <div class="gallery-caption">Visionary spirit</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="impact-statement">
+                <div class="heart-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3 class="impact-title">Her Impact on My Journey</h3>
+                <p class="impact-text">
+                    Jamila's belief in 5ire went beyond mere words. She became my first true believer, my sounding board, and my motivation when challenges seemed overwhelming. Her podcast wasn't just content - it was a manifesto of faith in my vision.
+                </p>
+                <p class="impact-text">
+                    In creating that video, she captured the essence of what I wanted to achieve in a way I never could. She saw the heart of 5ire - the potential to transform education and empower millions of students. Her support gave me the courage to keep pushing forward, even when the path seemed uncertain.
+                </p>
+                <p class="impact-text">
+                    This gallery represents just a fraction of the moments that inspired me. Each photo reminds me of her unwavering support, her insightful questions, and her genuine excitement for what we could build together. Her belief in 5ire was the foundation upon which I built my confidence to pursue this dream.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <h2 class="footer-title">Jamila Muhammad (AMIE)</h2>
+            <p class="footer-text">
+                The First Friend at IBBUL • A Cosmic Connection • Eternal Friendship
+            </p>
+            
+            <div class="impact-statement">
+                <p class="impact-text">
+                    On this cosmic journey around the sun, we celebrate not just your birth, but the day the universe gave us a gift that keeps on giving - your friendship, your wisdom, your unwavering support.
+                </p>
+                <p class="impact-text">
+                    This tribute is a small echo of the impact you've had on my life - a digital monument to a friendship that will truly last until eternity.
+                </p>
+                
+                <div class="heart-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                
+                <div class="signature">Forever Grateful, Datti</div>
+            </div>
+            
+            <div class="copyright">
+                This cosmic tribute will remain forever in the digital universe • © 2025
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Three.js cosmic background
+        function initCosmicBackground() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('cosmic-bg').appendChild(renderer.domElement);
+            
+            // Create stars
+            const starsGeometry = new THREE.BufferGeometry();
+            const starsMaterial = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 1.2,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            const starsVertices = [];
+            for (let i = 0; i < 15000; i++) {
+                const x = (Math.random() - 0.5) * 2500;
+                const y = (Math.random() - 0.5) * 2500;
+                const z = (Math.random() - 0.5) * 2500;
+                starsVertices.push(x, y, z);
+            }
+            
+            starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+            const stars = new THREE.Points(starsGeometry, starsMaterial);
+            scene.add(stars);
+            
+            // Create teal nebula
+            const nebulaGeometry = new THREE.SphereGeometry(180, 64, 64);
+            const nebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0x00c9b7,
+                transparent: true,
+                opacity: 0.08,
+                wireframe: true
+            });
+            const nebula = new THREE.Mesh(nebulaGeometry, nebulaMaterial);
+            scene.add(nebula);
+            
+            // Create purple nebula
+            const purpleNebulaGeometry = new THREE.SphereGeometry(120, 64, 64);
+            const purpleNebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xb84dff,
+                transparent: true,
+                opacity: 0.06,
+                wireframe: true
+            });
+            const purpleNebula = new THREE.Mesh(purpleNebulaGeometry, purpleNebulaMaterial);
+            purpleNebula.position.x = 200;
+            purpleNebula.position.y = 100;
+            scene.add(purpleNebula);
+            
+            // Create pink nebula
+            const pinkNebulaGeometry = new THREE.SphereGeometry(100, 64, 64);
+            const pinkNebulaMaterial = new THREE.MeshBasicMaterial({
+                color: 0xff6b9d,
+                transparent: true,
+                opacity: 0.05,
+                wireframe: true
+            });
+            const pinkNebula = new THREE.Mesh(pinkNebulaGeometry, pinkNebulaMaterial);
+            pinkNebula.position.x = -150;
+            pinkNebula.position.y = -80;
+            scene.add(pinkNebula);
+            
+            // Position camera
+            camera.position.z = 500;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                stars.rotation.x += 0.0001;
+                stars.rotation.y += 0.0002;
+                
+                nebula.rotation.x += 0.0003;
+                nebula.rotation.y += 0.0001;
+                
+                purpleNebula.rotation.x += 0.0002;
+                purpleNebula.rotation.y += 0.0004;
+                
+                pinkNebula.rotation.x += 0.0004;
+                pinkNebula.rotation.y += 0.0003;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // Initialize constellations
+        function initConstellations() {
+            const canvas = document.getElementById('constellations');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const stars = [];
+            const connections = [];
+            
+            // Create stars
+            for (let i = 0; i < 200; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 1,
+                    opacity: Math.random() * 0.5 + 0.3
+                });
+            }
+            
+            // Create connections
+            for (let i = 0; i < stars.length; i++) {
+                for (let j = i + 1; j < stars.length; j++) {
+                    const dx = stars[i].x - stars[j].x;
+                    const dy = stars[i].y - stars[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        connections.push({
+                            star1: stars[i],
+                            star2: stars[j],
+                            distance: distance
+                        });
+                    }
+                }
+            }
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                // Draw connections
+                ctx.strokeStyle = 'rgba(0, 201, 183, 0.1)';
+                ctx.lineWidth = 0.5;
+                
+                for (const connection of connections) {
+                    ctx.beginPath();
+                    ctx.moveTo(connection.star1.x, connection.star1.y);
+                    ctx.lineTo(connection.star2.x, connection.star2.y);
+                    ctx.stroke();
+                }
+                
+                // Draw stars
+                for (const star of stars) {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                
+                requestAnimationFrame(draw);
+            }
+            
+            draw();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // Shooting star animation
+        function animateShootingStars() {
+            function createShootingStar(id) {
+                const star = document.getElementById(id);
+                const duration = 2 + Math.random() * 2;
+                const delay = Math.random() * 15;
+                
+                star.style.display = 'block';
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 30}%`;
+                star.style.transform = `rotate(${Math.random() * 360}deg)`;
+                star.style.width = `${100 + Math.random() * 300}px`;
+                
+                gsap.to(star, {
+                    opacity: 1,
+                    duration: 0.2,
+                    onComplete: () => {
+                        gsap.to(star, {
+                            opacity: 0,
+                            duration: 0.5,
+                            delay: duration - 0.5,
+                            onComplete: () => {
+                                star.style.display = 'none';
+                                setTimeout(() => createShootingStar(id), 1000);
+                            }
+                        });
+                    }
+                });
+            }
+            
+            createShootingStar('shooting-star-1');
+            createShootingStar('shooting-star-2');
+        }
+        
+        // Initialize GSAP animations
+        function initAnimations() {
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // Animate hero elements
+            gsap.from('.hero-title', {
+                duration: 1.5,
+                y: 50,
+                opacity: 0,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.hero-subtitle', {
+                duration: 1.5,
+                y: 40,
+                opacity: 0,
+                delay: 0.3,
+                ease: "power3.out"
+            });
+            
+            gsap.from('.birthday-number', {
+                duration: 1.5,
+                scale: 0.5,
+                opacity: 0,
+                delay: 0.6,
+                ease: "elastic.out(1, 0.5)"
+            });
+            
+            gsap.from('.holographic-card', {
+                duration: 1.5,
+                y: 100,
+                opacity: 0,
+                delay: 0.9,
+                rotate: 10,
+                ease: "back.out(1.7)"
+            });
+            
+            // Animate sections on scroll
+            gsap.utils.toArray('.section').forEach(section => {
+                gsap.from(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 90%'
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+        }
+        
+        // Video player functionality
+        function initVideoPlayer() {
+            const video = document.querySelector('.video-player');
+            const playBtn = document.querySelector('.play-btn');
+            const overlay = document.querySelector('.video-overlay');
+            
+            playBtn.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                    overlay.style.opacity = '0';
+                    playBtn.innerHTML = '<i class="fas fa-pause play-icon"></i>';
+                } else {
+                    video.pause();
+                    overlay.style.opacity = '1';
+                    playBtn.innerHTML = '<i class="fas fa-play play-icon"></i>';
+                }
+            });
+            
+            video.addEventListener('click', () => {
+                if (video.paused) {
+                    video.play();
+                    overlay.style.opacity = '0';
+                    playBtn.innerHTML = '<i class="fas fa-pause play-icon"></i>';
+                } else {
+                    video.pause();
+                    overlay.style.opacity = '1';
+                    playBtn.innerHTML = '<i class="fas fa-play play-icon"></i>';
+                }
+            });
+        }
+        
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            initCosmicBackground();
+            initConstellations();
+            initAnimations();
+            animateShootingStars();
+            initVideoPlayer();
+            
+            // Add smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
